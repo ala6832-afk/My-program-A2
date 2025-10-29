@@ -1,0 +1,35 @@
+#include <iostream>
+using namespace std;
+
+// الأب
+class A {
+public:
+    void showA() {
+        cout << "أنا الأب (A)" << endl;
+    }
+};
+
+// الابن يرث من الأب
+class B : public A {
+public:
+    void showB() {
+        cout << "أنا الابن (B)" << endl;
+    }
+};
+
+// الحفيد يرث من الابن (يعني يرث من الأب أيضاً)
+class C : public B {
+public:
+    void showC() {
+        cout << "أنا الحفيد (C)" << endl;
+    }
+};
+
+int main() {
+    C obj; // كائن من الحفيد
+    obj.showA(); // دالة الأب
+    obj.showB(); // دالة الابن
+    obj.showC(); // دالة الحفيد
+
+    return 0;
+}
